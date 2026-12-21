@@ -29,3 +29,17 @@ def most_left_ok(min_i: int, max_i: int, is_ok: Callable[[int], bool]):
     if ok > max_i:
         return None
     return ok
+
+
+def left_ok_count(min_i: int, max_i: int, is_ok: Callable[[int], bool]):
+    i = most_right_ok(min_i, max_i, is_ok)
+    if i is None:
+        return 0
+    return i - min_i + 1
+
+
+def right_ok_count(min_i: int, max_i: int, is_ok: Callable[[int], bool]):
+    i = most_left_ok(min_i, max_i, is_ok)
+    if i is None:
+        return 0
+    return max_i - i + 1
