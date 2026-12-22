@@ -85,6 +85,9 @@ class SegmentTree:
             cell.min_value = min(lower_left_cell.min_value, lower_right_cell.min_value)
             cell.sum_value = lower_left_cell.sum_value + lower_right_cell.sum_value
 
+    def add(self, index: int, value: int):
+        self.update(index, self.value(index) + value)
+
     def range_max(self, start_index: int, end_index: int):
         query = Query(start_index, end_index, self.cells[0], "max")
         return self.query(query)
